@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Servicios | Grucomer</title>
+  <style>
+    :root {
+      /* Azul oscuro para cabecera y contraste */
+      --navy-900: #0b1120;
+      --navy-800: #131c31;
+      --navy-border: #24324d;
+
+      /* Azules de acento */
+      --blue-primary: #0284c7;
+      --blue-hover: #0369a1;
+      --blue-sky: #38bdf8;
+      --blue-soft: #e0f2fe;
+
+      /* Blancos y neutros para lectura limpia */
+      --bg-page: #f8fafc;
+      --surface-white: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Header Azul Oscuro */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 32, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--navy-border);
+      padding: 0.9rem 1.25rem;
+      color: #ffffff;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-badge {
+    display: inline-block;
+    text-decoration: none;
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .brand-badge:hover {
+    text-decoration: none;
+    transform: scale(1.06); /* Zoom sutil del 6% */
+    background: rgba(56, 189, 248, 0.25);
+    border-color: #38bdf8;
+    }
+
+
+    /* Hero en degradado Azul Oscuro */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      padding: 2.75rem 1.25rem 3.25rem;
+      border-bottom: 3px solid var(--blue-primary);
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.7rem, 3.8vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-banner p {
+      color: #cbd5e1;
+      max-width: 65ch;
+      font-size: 1rem;
+    }
+
+    /* Barra de controles flotando sobre transición a blanco */
+    .controls {
+      padding: 1.5rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Grid de Catálogo en Blanco */
+    .catalog-section {
+      padding: 0 1.25rem 4rem;
+    }
+
+    .catalog-meta {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      scroll-margin-top: 90px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--navy-800);
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-top-color: var(--blue-primary);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+    }
+
+    /* Resaltado al llegar por QR (#contec, etc.) */
+    .service-card:target,
+    .service-card.highlighted {
+      border-color: var(--blue-primary);
+      border-top-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue-primary);
+      background: var(--blue-soft);
+      padding: 0.24rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .modality {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      color: var(--navy-900);
+      margin-bottom: 0.45rem;
+    }
+
+    .service-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .includes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.87rem;
+      color: #334155;
+      border-top: 1px solid var(--border-light);
+      padding-top: 0.8rem;
+    }
+
+    .includes-list li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: auto;
+    }
+
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.64rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--blue-primary);
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-white);
+      color: var(--navy-900);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue-primary);
+      color: var(--blue-primary);
+    }
+
+    /* Modal blanco con cabecera limpia */
+    dialog {
+      margin: auto;
+      background: var(--surface-white);
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--blue-primary);
+      border-radius: 14px;
+      max-width: 520px;
+      width: calc(100% - 2rem);
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+
+    dialog::backdrop {
+      background: rgba(11, 17, 32, 0.65);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .close-btn {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--surface-white);
+      color: var(--text-muted);
+      border: 1px dashed var(--border-light);
+      border-radius: 12px;
+    }
+
+    /* Footer oscuro en una sola línea */
+
+.site-footer {
+  background: var(--navy-900);
+  color: #ffffff;
+  border-top: 3px solid var(--blue-primary);
+  padding: 1.25rem;
+  margin-top: 2rem;
+  font-size: 0.88rem;
+}
+
+.footer-inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+}
+
+.footer-brand img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.footer-brand strong {
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 0.2;
+}
+
+.footer-brand span {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  color: #cbd5e1;
+}
+
+.footer-copy {
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 900px) {
+  .footer-inline {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-brand,
+  .footer-contact {
+    justify-content: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">GCR Grucomer Ecuador</span>
+      </div>
+      <a class="brand-badge" href="https://wa.me/593963269746?text=Hola,%20necesito%20más%20información" target="_blank">Contacto</a>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <div class="container">
+      <h1>Soluciones en Ingeniería Eléctrica, Electrónica y Automatización</h1>
+      <p>Conozca nuestras soluciones en ingeniería eléctrica, electrónica y automatización industrial, ademas de nuestro programa de formación técnica.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="controls">
+    </section>
+
+    <section class="catalog-section">
+
+      <div class="catalog-grid" id="catalogGrid">
+
+                                    <!-- SOLUCIONES ELÉCTRICAS -->
+
+        <article class="service-card" id="contec" data-category="electrica">
+          <div>
+            <div class="card-top">
+              <span class="tag">Soluciones Eléctricas</span>
+              <span class="modality">Consultoría Eléctrica</span>
+            </div>
+            <h3>Ingeniería y Diseño de Proyectos</h3>
+            <p class="service-desc">Servicios de ingeniería y asesoramiento en diseño eléctrico, fiscalización de obras y trámites ante empresas distribuidoras bajo la normativa vigente.</p>
+            <ul class="includes-list">
+              <li>Diseño eléctrico en Media y Baja tensión</li>
+              <li>Elaboración de Memorias Técnicas</li>
+              <li>Tramites y Factibilidades Técnicas</li>
+              <li>Estudios Eléctricos Especializados</li>
+              <li>Fiscalización y Supervisión Técnica</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-secondary" onclick="verFicha('Acerca de:', 'Ofrecemos nuestros servicios de ingeniería y consultoría eléctrica, con enfoque en el diseño y ejecución de proyectos bajo las normativas vigentes con personal altamente calificado.')">Ficha</button>
+            <a class="btn-primary" href="https://wa.me/593963269746?text=Hola,%20me%20interesa%20la%20consultoría%20eléctrica" target="_blank">Solicitar</a>
+          </div>
+        </article>
+
+          <article class="service-card" id="planos-electricos" data-category="electrica">
+          <div>
+            <div class="card-top">
+              <span class="tag">Soluciones Eléctricas</span>
+              <span class="modality">Construcciones Eléctricas</span>
+            </div>
+            <h3>Ejecución de Proyectos Eléctricos</h3>
+            <p class="service-desc"> Implementación integral de infraestructura eléctrica en media y baja tensión, residencial, comercial e industrial</p>
+            <ul class="includes-list">
+              <li>Construcciones en Media y Baja Tensión</li>
+              <li>Construcción de tableros para medidores</li>
+              <li>Construcción de bancos de capacitores</li>
+              <li>Instalaciones eléctricas Residenciales</li>
+              <li>Instalaciones eléctricas Industriales</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-secondary" onclick="verFicha('Acerca de:', 'Ejecutamos proyectos en media y baja tensión, residencial, comercial e industrial, con enfoque en la implementación integral de infraestructura eléctrica.')">Ficha</button>
+            <a class="btn-primary" href="https://wa.me/593963269746?text=Hola,%20necesito%20una%20cotización%20para%20una%20construcción%20de%20un%20de%20proyecto%20eléctrico" target="_blank">Solicitar</a>
+          </div>
+        </article>
+
+                                        <!-- AUTOMATIZACION Y CONTROL INDUSTRIAL -->
+
+        <article class="service-card" id="tableros-plc" data-category="automatizacion">
+          <div>
+            <div class="card-top">
+              <span class="tag">Automatización y Control Industrial</span>
+              <span class="modality">Automatización</span>
+            </div>
+            <h3>Ejecución de Proyectos en Automatización</h3>
+            <p class="service-desc">Soluciones en automatización, control de motores, instrumentación y monitoreo remoto para operaciones industriales</p>
+            <ul class="includes-list">
+              <li>Diseño y Ensamblaje de Tableros</li>
+              <li>Programación de PLC's y Pantallas HMI</li>
+              <li>Control y Variación de Motores</li>
+              <li>Instrumentación Industrial</li>
+              <li>Automatización residencial e industrial</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-secondary" onclick="verFicha('Acerca de:', 'Desarrollamos soluciones integrales de automatización para plantas industriales y edificaciones, ejecutando sistemas de control industrial, tableros eléctricos, programación PLC/HMI, variadores de frecuencia, instrumentación y telemetría para operaciones más eficientes y seguras.')">Ficha</button>
+            <a class="btn-primary" href="https://wa.me/593963269746?text=Hola,%20quisiera%20cotizar%20un%20proyecto%20en%20automatización" target="_blank">Solicitar</a>
+          </div>
+        </article>
+
+                                    <!-- ELECTRONICA APLICADA Y ENERGÍAS RENOVABLES -->
+
+         <article class="service-card" id="electronica" data-category="software">
+          <div>
+            <div class="card-top">
+              <span class="tag">Soluciones Electrónicas</span>
+              <span class="modality">Energía Limpia y Seguridad</span>
+            </div>
+            <h3>Electrónica Aplicada y Energías Renovables</h3>
+            <p class="service-desc">Diseñamos y construimos soluciones electrónicas integradas que combinan tecnologías de energía limpia y sistemas de seguridad avanzados.</p>
+            <ul class="includes-list">
+              <li>Sistemas Solares Fotovoltaicos</li>
+              <li>Sistemas Solares Térmicos</li>
+              <li>Domótica e Inmótica</li>
+              <li>Cercos Eléctricos</li>
+              <li>Cámaras de Seguridad (CCTV) y Control de Acceso</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-secondary" onclick="verFicha('Acerca de:', 'Implementamos soluciones tecnológicas eficientes incorporando sistemas fotovoltaicos y térmicos, automatización inteligente (domótica e inmótica) y videovigilancia electrónica (CCTV) para hogares, comercios e industrias.')">Ficha</button>
+            <a class="btn-primary" href="https://wa.me/593963269746?text=Hola,%20me%20interesa%20un%20proyecto%20en%20Electrónica%20Aplicada" target="_blank">Solicitar</a>
+          </div>
+        </article>
+
+                                       <!-- CAPACITACIONES TECNICAS -->
+
+        <article class="service-card" id="cursos-tecnicos" data-category="capacitacion">
+          <div>
+            <div class="card-top">
+              <span class="tag">Capacitaciones</span>
+              <span class="modality">Programa de Formación</span>
+            </div>
+            <h3>Capacitaciones Virtuales & Presenciales</h3>
+            <p class="service-desc">Programas de formación diseñados para capacitar a profesionales en áreas técnicas y especializadas.</p>
+            <ul class="includes-list">
+              <li>Eléctricidad Residencial</li>
+              <li>Electricidad Industrial</li>
+              <li>Lógica cableada y arranques de motores</li>
+              <li>Lógica programable</li>
+              <li>Seguridad y Videovigilancia</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-secondary" onclick="verFicha('Acerca de:', 'Capacitamos a profesionales en áreas técnicas y especializadas, usando metodologías innovadoras y recursos didácticos de vanguardia.')">Ficha</button>
+            <a class="btn-primary" href="https://wa.me/593963269746?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20los%20cursos%20de%20capacitaci%C3%B3n" target="_blank">Solicitar</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        No se encontraron servicios con ese filtro. Prueba con otra palabra clave o selecciona "Todos".
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detailModal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Detalle del servicio</h3>
+      <button class="close-btn" onclick="document.getElementById('detailModal').close()">✕</button>
+    </div>
+    <p id="modalBody" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem;"></p>
+    <div style="display:flex; justify-content:flex-end;">
+      <button class="btn-primary" style="flex:0 0 auto;" onclick="document.getElementById('detailModal').close()">Entendido</button>
+    </div>
+  </dialog>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.service-card');
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+
+    let currentCategory = 'todos';
+
+    function filterCatalog() {
+      const term = searchInput.value.toLowerCase().trim();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const category = card.dataset.category;
+        const text = card.innerText.toLowerCase();
+        const matchesCategory = currentCategory === 'todos' || category === currentCategory;
+        const matchesSearch = !term || text.includes(term);
+
+        if (matchesCategory && matchesSearch) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      resultCount.textContent = `Mostrando ${visible} servicio${visible === 1 ? '' : 's'}`;
+      emptyState.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.filter;
+        filterCatalog();
+      });
+    });
+
+    searchInput.addEventListener('input', filterCatalog);
+
+    function verFicha(titulo, descripcion) {
+      document.getElementById('modalTitle').textContent = titulo;
+      document.getElementById('modalBody').textContent = descripcion;
+      document.getElementById('detailModal').showModal();
+    }
+
+    function highlightFromHash() {
+      cards.forEach(c => c.classList.remove('highlighted'));
+      if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target && target.classList.contains('service-card')) {
+          target.classList.add('highlighted');
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', highlightFromHash);
+    window.addEventListener('DOMContentLoaded', highlightFromHash);
+  </script>
+
+<footer class="site-footer">
+  <div class="container footer-inline">
+
+    <!-- Marca apilada: Logo arriba, título y eslogan debajo -->
+    <div class="footer-brand">
+      <img src="img/grucomer_white.png" alt="Logo Grucomer Ec">
+      <strong>Grucomer Ec</strong>
+      <span>Soluciones tecnológicas para el futuro.</span>
+    </div>
+
+    <!-- Datos de contacto en línea -->
+    <div class="footer-contact">
+      <span>📞 096 326 9746</span>
+      <span>📧 grucomer.ec@gmail.com</span>
+      <span>📍 Riobamba - Ecuador</span>
+    </div>
+
+    <!-- Derechos de autor -->
+    <div class="footer-copy">
+      &copy; 2026 Grucomer Ec - Todos los derechos reservados
+    </div>
+
+  </div>
+</footer>
+
+
+</body>
+</html>
